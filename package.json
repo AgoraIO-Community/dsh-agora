@@ -40,7 +40,7 @@
     "prepack": "bash scripts/sync-deps.sh"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-skill": "^0.1.0-rc.7",
+    "@deepseek-ai/dsh-skill": "^0.1.0-rc.7 || 0.2.2-rc.5",
     "@deepseek-ai/cordis": "^4.0.1"
   },
   "devDependencies": {

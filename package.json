@@ -1,7 +1,7 @@
 {
   "name": "dsh-agora",
   "version": "0.2.8",
-  "description": "DSH skill bundle: the Agora skill (RTC, RTM, ConvoAI, CLI, Cloud Recording, tokens) synced verbatim from AgoraIO/skills at a pinned release tag. Install to add the `agora` skill to DeepSeek Harness.",
+  "description": "The Agora skill for DeepSeek Harness with DSH login attribution, RTC, RTM, ConvoAI, CLI, Cloud Recording, and tokens.",
   "type": "module",
   "main": "index.js",
   "exports": {

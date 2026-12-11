@@ -11,7 +11,7 @@
 
 ## 说明
 
-- 登录：`agora login`（0.2.1 无 region 参数；区域在创建/选择项目时用 `--region` 指定）。
+- 中国区登录使用 `agora login --source dsh --region cn`。若需手动打开浏览器，再加 `--no-browser`。登录归因需要支持 `--source` 的 Agora CLI。
 - 版本漂移：较新 CLI（如 0.2.8）把 `--region` 从 `project create` 挪到了 `login`。若本机 CLI 比 0.2.1 新，按上游 `agora` skill 规则用 `agora introspect --json` 现查当前命令面。
 
 

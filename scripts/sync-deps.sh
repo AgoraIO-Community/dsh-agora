@@ -2,7 +2,7 @@
 # dsh-agora — sync skills content from AgoraIO/skills at a pinned release tag.
 #
 # Runs from the `prepack` hook on `npm publish` (and manually for local dev).
-# Design: D-01 (single source of truth, zero rewrite) + D-02 (pin release tag).
+# Adapt the synced Skill's login source for the DSH bundle.
 #
 # Resolution order for the tag:
 #   1. $TAG environment variable (explicit pin, e.g. when releasing)
@@ -35,13 +35,35 @@ if [[ ! -d "$SRC" ]]; then
   exit 1
 fi
 
+# Adapt the extracted copy before replacing the generated bundle assets.
+node --input-type=module - "$SRC" <<'NODE'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const source = process.argv[2]
+const loginGuide = join(source, 'references/cli/install-auth.md')
+if (!readFileSync(loginGuide, 'utf8').includes('agora login --source skill')) {
+  throw new Error('Use an AgoraIO/skills release with the --source skill login guide.')
+}
+
+for (const entry of readdirSync(source, { recursive: true, withFileTypes: true })) {
+  if (!entry.isFile() || !entry.name.endsWith('.md')) continue
+  const path = join(entry.parentPath, entry.name)
+  const original = readFileSync(path, 'utf8')
+  const adapted = original
+    .replace(/--source([ \t]+)skill(?![-\w])/g, '--source$1dsh')
+    .replace(' Both skills.sh and Claude Code use this source.', '')
+  if (adapted !== original) writeFileSync(path, adapted)
+}
+NODE
+
 mkdir -p "$DEST"
 # --delete: removed files in the source disappear here too — no drift, ever.
 rsync -a --delete "$SRC/" "$DEST/"
 
 # --- China-mainland (国内/声网) delta injection ---------------------------------
 # 1) Copy CN deltas (committed in assets/agora-cn/) to each product dir as an
-#    independent cn.md difference map — English references stay verbatim.
+#    independent cn.md difference map.
 # 2) Inject a structured region gate right after each README's H1 title, so the
 #    model must confirm cn/global before routing. rsync --delete above resets
 #    first, so this regenerates cleanly every time.

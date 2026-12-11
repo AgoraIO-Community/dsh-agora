@@ -2,7 +2,7 @@
 
 **A DeepSeek Harness (DSH) plugin that adds the official Agora skill — with Shengwang support baked in — to your agent.** One install gives you voice AI agents, RTC video/voice calls, RTM chat & signaling, Cloud Recording, Agora CLI acceleration, and server-side token generation — driven from natural language.
 
-The skill is synced verbatim from the official [AgoraIO/skills](https://github.com/AgoraIO/skills) repository, so it always matches the Agora docs and quickstarts.
+The bundled Skill comes from [AgoraIO/skills](https://github.com/AgoraIO/skills). During packaging, the plugin adapts the CLI login instructions to use `--source dsh`.
 
 ## Prerequisites
 
@@ -49,15 +49,17 @@ The same `agora` skill covers the Shengwang region (`console.shengwang.cn`). At 
 | Agora CLI | `agora project create --region cn` / `--rtm-data-center CN` |
 | ConvoAI | English quickstart skeleton + `api.agora.io/cn` endpoint + BYOK vendors (`fengming` ASR, `deepseek`/`minimax` LLM/TTS) |
 
-The official skill content stays verbatim; the region gate and CN maps are generated at build time (see `scripts/sync-deps.sh`), so there is still a single `agora` skill — no separate companion skill.
+The build adds a region gate and CN maps to the bundled `agora` Skill.
 
 ## Using the skill
 
 Describe what you want in natural language — e.g. *"set up a voice AI agent with Agora"* or *"build an RTC video call app"*. The skill routes to the official quickstarts and guides you through setup, including auth and token flows.
 
+Login attribution requires an Agora CLI version that supports `agora login --source`. Run `agora login --help` to check the installed version.
+
 ## FAQ
 
-**Does this repo contain the skill itself?** The official `agora` content is synced verbatim from the AgoraIO/skills repo at each release (not committed). The Shengwang deltas live in `assets/agora-cn/` and are built at release time into a per-product `cn.md` map plus a region gate (see `scripts/sync-deps.sh`).
+**Where does the bundled Skill come from?** The release build syncs the `agora` Skill from AgoraIO/skills and adapts the login source in `scripts/sync-deps.sh`. The Shengwang differences in `assets/agora-cn/` become per-product `cn.md` maps in the package.
 
 **Do I need the Agora CLI installed?** No. It's optional; if it's on your `PATH`, the skill uses it for faster workflows.
 

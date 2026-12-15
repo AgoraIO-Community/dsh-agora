@@ -12,4 +12,4 @@
 - 创建项目用 `agora project create <name>`。
 - 从模板初始化应用用 `agora init <name> --template <t>`。
 
-启用 RTM 时，可单独用 `--rtm-data-center CN` 指定中国数据中心。这个参数只控制 RTM 数据存储位置。
+新建项目并启用 RTM 时，可单独用 `--rtm-data-center CN` 指定 RTM 数据中心。客户端连接区域由 SDK 的 area code 控制。

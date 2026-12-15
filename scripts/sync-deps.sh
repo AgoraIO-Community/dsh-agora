@@ -7,19 +7,17 @@
 # Resolution order for the tag:
 #   1. $TAG environment variable (explicit pin, e.g. when releasing)
 #   2. latest release tag from GitHub API
-#   3. hardcoded fallback (keeps local dev working when API is rate-limited)
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="$REPO_ROOT/assets/agora"
-FALLBACK_TAG="v1.8.1"
 
 TAG="${TAG:-}"
 if [[ -z "$TAG" ]]; then
   TAG="$(curl -fsSL --max-time 15 https://api.github.com/repos/AgoraIO/skills/releases/latest \
     | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' || true)"
 fi
-TAG="${TAG:-$FALLBACK_TAG}"
+: "${TAG:?Set TAG to an AgoraIO/skills release with login source support.}"
 
 echo "dsh-agora: syncing skills content from AgoraIO/skills@${TAG}"
 
@@ -45,6 +43,43 @@ const loginGuide = join(source, 'references/cli/install-auth.md')
 if (!readFileSync(loginGuide, 'utf8').includes('agora login --source skill')) {
   throw new Error('Use an AgoraIO/skills release with the --source skill login guide.')
 }
+
+// Apply DSH precedence only to the bundled copy. Fail closed if upstream
+// moves these instructions so a release cannot silently restore two policies.
+function updateGuide(file, replacements) {
+  const path = join(source, 'references/cli', file)
+  let text = readFileSync(path, 'utf8')
+  for (const [pattern, replacement] of replacements) {
+    if (!pattern.test(text)) throw new Error(`Review upstream region guidance in ${file}: ${pattern}`)
+    text = text.replace(pattern, replacement)
+  }
+  writeFileSync(path, text)
+}
+
+updateGuide('README.md', [
+  [/^- Do not ask the user to choose a region;.*$/m,
+   '- Follow the DSH region gate before login. Reuse the user’s choice. If unknown, follow the [login flow](install-auth.md#login-flow) and ask once if no saved region exists.'],
+])
+updateGuide('projects.md', [
+  [/Resolve it from \[repository or session state\]\(install-auth.md#login-flow\)/,
+   'Apply the [DSH region gate](install-auth.md#login-flow)'],
+])
+updateGuide('install-auth.md', [
+  [/^### Region — determine, do not ask\n[\s\S]*?^Never prompt the user to choose a region\. On `PROJECT_REGION_MISMATCH`.*$/m,
+   [
+     '### Region — DSH login precedence',
+     '',
+     '1. Use the user’s latest explicit choice for this task, including an answer to the DSH region gate.',
+     '2. Otherwise use a valid `region` in `.agora/project.json`, then `data.region` from `agora auth status --json`.',
+     '3. If still unknown, ask once: “面向国内（声网）还是海外（Agora）？” Wait for the answer before login. Reuse it across retries.',
+     '',
+     'For China, always include `--region cn`, even on a fresh profile. With source support use `agora login --source dsh --region cn`. For global use `--region global`. Never pass an empty region. Keep the region with `--no-browser` and omit only `--source dsh` on older CLIs.',
+     '',
+     'On `PROJECT_REGION_MISMATCH`, check the CLI suggestion against the user’s choice. If they conflict, explain the mismatch before switching. Otherwise retry with the suggested region, preserving the source decision and any `--no-browser` flag.',
+   ].join('\n')],
+  [/^- Do not ask the user which region they want; resolve it from state\.$/m,
+   '- Follow the DSH region gate in [Login Flow](#login-flow) before starting OAuth.'],
+])
 
 for (const entry of readdirSync(source, { recursive: true, withFileTypes: true })) {
   if (!entry.isFile() || !entry.name.endsWith('.md')) continue

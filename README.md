@@ -46,7 +46,7 @@ The same `agora` skill covers the Shengwang region (`console.shengwang.cn`). At 
 | RTM | CN region (`setArea({ areaCodes: ["CHINA"] })` / `RtmAreaCode.CN`) + CN data center |
 | Cloud Recording | `api.sd-rtn.com` + `clientRequest.region="CN"` + mainland storage |
 | Server (token) | token algorithm unchanged; CN REST domain + credential menu path |
-| Agora CLI | `agora project create --region cn` / `--rtm-data-center CN` |
+| Agora CLI | Select China at login with `agora login --source dsh --region cn`. Run `agora project create <name>` or `agora init <name> --template <t>` without a region flag. For RTM, set `--rtm-data-center CN` separately. |
 | ConvoAI | English quickstart skeleton + `api.agora.io/cn` endpoint + BYOK vendors (`fengming` ASR, `deepseek`/`minimax` LLM/TTS) |
 
 The build adds a region gate and CN maps to the bundled `agora` Skill.

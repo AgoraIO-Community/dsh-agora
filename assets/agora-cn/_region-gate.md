@@ -9,9 +9,10 @@ region_gate:
   region: unknown   # cn | global | unknown
 ```
 
-**阻塞规则：**
+优先沿用用户在本次任务中明确选择的区域，直到用户更改选择。对于 CLI，若用户尚未选择，依次读取项目的 `.agora/project.json` 和已有登录会话的有效区域。只有两者都无法确定时才询问。
 
-- `region == unknown` → 以下动作 **blocked**，唯一允许动作 = 问一句「面向国内（声网）还是海外（Agora）？」：
+- `region == unknown` → 以下动作 **blocked**，只问一次「面向国内（声网）还是海外（Agora）？」，等待答复后再继续：
+  - 发起登录或建项目
   - 选端点 / base URL
   - 选账号体系 / 控制台
   - 决定 vendor / 默认管线 / managed·BYOK（如适用）

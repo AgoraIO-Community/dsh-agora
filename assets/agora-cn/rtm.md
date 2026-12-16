@@ -87,23 +87,23 @@ let rtmClient = try AgoraRtmClientKit(config, delegate: nil)
 - `https://doc.shengwang.cn/api-ref/rtm2/ios/enumv`（`AgoraRtmAreaCodeCN` = `0x00000001` 中国大陆）
 - `https://doc.shengwang.cn/api-ref/rtm2/ios/toc-configuration/configuration`（`areaCode` 属性声明）
 
-### 4. RTM 数据中心：控制面 vs 数据面（与 CLI `--rtm-data-center CN` 的关系）
+### 4. 项目区域、RTM 数据中心和 SDK 连接区域
 
-国内 RTM 涉及**两层独立配置**，二者互补、不可互相替代：
+| 配置 | 中国区示例 | 作用 |
+|---|---|---|
+| 项目区域 | `agora login --source dsh --region cn` | 登录时选择声网控制台。随后创建的项目使用该区域，在 `console.shengwang.cn` 查看 App ID。 |
+| RTM 数据中心 | `agora project create <name> --feature rtm --rtm-data-center CN` | 新建项目并启用 RTM 时配置其数据中心（`CN`、`NA`、`EU` 或 `AP`）。项目区域由登录决定。 |
+| SDK 连接区域 | Web `"CHINA"`、Android `RtmAreaCode.CN`、iOS `.CN` | 客户端按需设置 area code，限制 SDK 连接的服务区域。见 §1–§3。 |
 
-| 层 | 入口 | 作用 | CN 取值 |
-|---|---|---|---|
-| **控制面**（项目/凭据落在哪个区域后端） | CLI `agora project create ... --rtm-data-center CN` / `agora init --rtm-data-center CN` | 决定项目在哪个区域后台开通、去哪个控制台拿 App ID | `CN`（另 `NA`/`EU`/`AP`） |
-| **数据面**（SDK 运行时连哪个 SDRTN 边缘区域） | 客户端 area code（§1–§3 的 `setArea` / `areaCode`） | 决定 SDK 连到哪个区域的 RTM 服务边缘节点 | Web `"CHINA"`；Android `RtmAreaCode.CN`；iOS `.CN` |
+也可以在初始化应用时新建项目并启用 RTM：
 
-- CLI 的 `--rtm-data-center CN` **不会**替客户端设置 area code，反之亦然：国内部署要**两者都设**
-  （CN 项目拿 App ID + 客户端 areaCode = CN）。
-- ⚠️ 取值集不对齐：CLI 是 `CN|NA|EU|AP`，SDK area code 是更细的位掩码
-  （`CN/NA/EU/AS/JP/IN/GLOB`），没有字面一一对应（CLI 的 `AP` 无同名 SDK 码）。这是"控制面 vs 数据面"
-  两个维度，不是同一枚举的两套别名。
+```sh
+agora init <name> --template nextjs --new-project --feature rtm --rtm-data-center CN
+```
 
-来源：CLI 控制面与上游 `agora` skill 基线（0.2.1）一致（`--rtm-data-center` flag）；SDK
-area code 见 §1–§3 来源。
+CLI 数据中心和 SDK area code 分别配置。SDK 支持组合多个区域，取值与 CLI 的数据中心选项并非一一对应。
+
+参考 [Agora CLI v0.2.13 命令说明](https://github.com/AgoraIO/cli/blob/v0.2.13/docs/commands.md#agora-init)。
 
 ### 5. CN 域名 / 端点（RTM Web 消息频道）
 

@@ -6,9 +6,8 @@
 // live in assets/agora/.
 //
 // assets/agora/ is produced by scripts/sync-deps.sh at prepack time:
-//   1. rsync the official AgoraIO/skills content verbatim (zero rewrite), then
-//   2. append our China-mainland (国内/声网) deltas (assets/agora-cn/*.md)
-//      into the corresponding product READMEs.
+//   1. Sync the official AgoraIO/skills content with the DSH login source.
+//   2. Add China-mainland (国内/声网) references and region gates.
 // So one `agora` skill covers both global and CN regions.
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'

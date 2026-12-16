@@ -1,6 +1,8 @@
 # dsh-agora
 
-**A DeepSeek Harness (DSH) plugin that adds the official Agora skill — with Shengwang support baked in — to your agent.** One install gives you voice AI agents, RTC video/voice calls, RTM chat & signaling, Cloud Recording, Agora CLI acceleration, and server-side token generation — driven from natural language.
+Build a voice AI agent, add video calls, or set up live chat with Agora in DeepSeek Harness (DSH). This community plugin adds the `/agora` skill to guide you through setup, authentication, and sample code.
+
+这个 DeepSeek Harness 插件支持国内声网和海外 Agora。你可以用它开发 AI 语音助手、实时音视频通话（RTC）和即时消息（RTM）应用。
 
 The bundled Skill comes from [AgoraIO/skills](https://github.com/AgoraIO/skills). During packaging, the plugin adapts the CLI login instructions to use `--source dsh`.
 
@@ -9,20 +11,21 @@ The bundled Skill comes from [AgoraIO/skills](https://github.com/AgoraIO/skills)
 - DeepSeek Harness (DSH) installed and running
 - An [Agora](https://console.agora.io) account (for tokens/App ID when you build a real app)
 
-## Install
+## DSH Web quickstart · 快速开始
 
 ```sh
-dsh plugin --profile web add dsh-agora
+dsh plugin --profile web add -w dsh-agora@latest
 ```
 
-> **Note**: with pnpm ≥ 8.15 (e.g. 9.15) the profile workspace root rejects a
-> bare `add` with `ERR_PNPM_ADDING_TO_ROOT`. If you hit that, pass `-w`:
->
-> ```sh
-> dsh plugin --profile web add -w dsh-agora
-> ```
+Restart DSH Web and type `/agora` in a new session. Select the skill and try this prompt.
 
-Restart the web profile, and the `agora` skill appears in the skill catalog.
+> Help me build a browser-based voice assistant with Agora. Check my project and CLI setup, then walk me through the first voice example.
+
+重启 DSH Web，在新会话里输入 `/agora`，选中技能后试试下面的提示词。
+
+> 帮我用声网做一个网页版 AI 语音助手。先检查项目和 Agora CLI 配置，再带我跑通第一个语音示例。
+
+[查看技能截图和区域选择示例](https://github.com/deepseek-ai/deepseek-harness/discussions/15821) · [npm](https://www.npmjs.com/package/dsh-agora)
 
 ## What the skill covers
 

@@ -12,6 +12,7 @@
   "files": [
     "index.js",
     "cordis.patch.yml",
+    "README-zh-CN.md",
     "assets/agora"
   ],
   "license": "MIT",

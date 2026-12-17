@@ -1,70 +1,83 @@
-# dsh-agora
+# dsh-agora — Agora Plugin for DeepSeek Harness
 
-Build a voice AI agent, add video calls, or set up live chat with Agora in DeepSeek Harness (DSH). This community plugin adds the `/agora` skill to guide you through setup, authentication, and sample code.
+**English** | [简体中文](./README-zh-CN.md)
 
-这个 DeepSeek Harness 插件支持国内声网和海外 Agora。你可以用它开发 AI 语音助手、实时音视频通话（RTC）和即时消息（RTM）应用。
+`dsh-agora` is a community plugin for DeepSeek Harness (DSH) that adds the `/agora` skill. Describe what you want to build, and the skill guides you through setup, authentication, and sample code for voice AI agents, video calls, live chat, and cloud recording.
 
-The bundled Skill comes from [AgoraIO/skills](https://github.com/AgoraIO/skills). During packaging, the plugin adapts the CLI login instructions to use `--source dsh`.
+## DSH Web quickstart
 
-## Prerequisites
-
-- DeepSeek Harness (DSH) installed and running
-- An [Agora](https://console.agora.io) account (for tokens/App ID when you build a real app)
-
-## DSH Web quickstart · 快速开始
+With [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) installed, run this command in your terminal to install the plugin for DSH Web.
 
 ```sh
 dsh plugin --profile web add -w dsh-agora@latest
 ```
 
-Restart DSH Web and type `/agora` in a new session. Select the skill and try this prompt.
+Restart DSH Web, open a new session, type `/agora`, and select the Agora skill. Try this prompt.
 
 > Help me build a browser-based voice assistant with Agora. Check my project and CLI setup, then walk me through the first voice example.
 
-重启 DSH Web，在新会话里输入 `/agora`，选中技能后试试下面的提示词。
+To run the example, use the App ID from your project in the [Agora Console](https://console.agora.io) or the [Shengwang Console](https://console.shengwang.cn) for mainland China.
 
-> 帮我用声网做一个网页版 AI 语音助手。先检查项目和 Agora CLI 配置，再带我跑通第一个语音示例。
-
-[查看技能截图和区域选择示例](https://github.com/deepseek-ai/deepseek-harness/discussions/15821) · [npm](https://www.npmjs.com/package/dsh-agora)
+[Skill screenshot and region selection walkthrough (in Chinese)](https://github.com/deepseek-ai/deepseek-harness/discussions/15821) · [npm package](https://www.npmjs.com/package/dsh-agora)
 
 ## What the skill covers
 
 | Area | What you can do |
 |---|---|
-| **Voice AI agents** (ConvoAI) | Build voice agents / voicebots |
+| **Conversational AI** (ConvoAI) | Build voice assistants that listen and respond in real time |
 | **RTC** | Video & voice calls, live streaming, screen sharing |
 | **RTM** | Chat, presence, signaling |
 | **Cloud Recording** | Record calls and streams |
-| **Server** | Generate tokens & App IDs server-side |
+| **Server** | Configure project credentials and generate tokens on your server |
 | **Server Gateway** | Cross-product server coordination |
-| **Agora CLI** | CLI acceleration (auto-detected if installed) |
+| **Agora CLI** | Sign in, create a project, and initialize a sample app |
 
-## Shengwang support
+## How do I choose between Agora and Shengwang?
 
-The same `agora` skill covers the Shengwang region (`console.shengwang.cn`). At release time, the plugin injects a **region gate** at the top of each product reference — the model confirms China vs global first — and ships a per-product CN difference map (`cn.md`) that the model loads only when the user targets mainland China:
+Use **Agora** for global projects and **Shengwang** for mainland China. Tell `/agora` which region to use. If you omit the region for a CLI task, the skill checks `.agora/project.json` and then your current login session. It asks if the region is still unknown.
 
-| Product | CN delta |
+If you use the Agora CLI, choose the login command for your project.
+
+| Project | Login command |
 |---|---|
-| RTC | CN region (`setArea({ areaCode: "CHINA" })` / `AREA_CODE_CN`) + `sd-rtn.com` + cloud proxy |
-| RTM | CN region (`setArea({ areaCodes: ["CHINA"] })` / `RtmAreaCode.CN`) + CN data center |
-| Cloud Recording | `api.sd-rtn.com` + `clientRequest.region="CN"` + mainland storage |
-| Server (token) | token algorithm unchanged; CN REST domain + credential menu path |
-| Agora CLI | Select China at login with `agora login --source dsh --region cn`. Run `agora project create <name>` or `agora init <name> --template <t>` without a region flag. For RTM, set `--rtm-data-center CN` separately. |
-| ConvoAI | English quickstart skeleton + `api.agora.io/cn` endpoint + BYOK vendors (`fengming` ASR, `deepseek`/`minimax` LLM/TTS) |
+| Agora (global) | `agora login --source dsh --region global` |
+| Shengwang (mainland China) | `agora login --source dsh --region cn` |
 
-The build adds a region gate and CN maps to the bundled `agora` Skill.
+After login, `agora project create <name>` and `agora init <name> --template <t>` use the selected region. To choose the mainland China RTM data center when enabling RTM, set `--rtm-data-center CN` separately.
 
-## Using the skill
+### Shengwang support
 
-Describe what you want in natural language — e.g. *"set up a voice AI agent with Agora"* or *"build an RTC video call app"*. The skill routes to the official quickstarts and guides you through setup, including auth and token flows.
-
-Login attribution requires an Agora CLI version that supports `agora login --source`. Run `agora login --help` to check the installed version.
+| Product | Mainland China configuration |
+|---|---|
+| RTC | To restrict connections to mainland China, use `AgoraRTC.setArea({ areaCode: "CHINA" })` on the web or `AREA_CODE_CN` on Android. The skill also covers `sd-rtn.com` and cloud proxy settings. |
+| RTM | Use `AgoraRTM.setArea({ areaCodes: ["CHINA"] })` on the web or `RtmAreaCode.CN` on Android to restrict connections independently of the RTM data center. |
+| Cloud Recording | Use `api.sd-rtn.com`, set `clientRequest.region` to `"CN"`, and choose a matching storage region. |
+| Server | Use the same token algorithm with the App ID and App Certificate from your Shengwang project. |
+| ConvoAI | Enable the service in the [Shengwang Console](https://console.shengwang.cn/product/ConversationAI?tab=Playground). Use `api.agora.io/cn` and supply your own LLM and text-to-speech provider credentials. |
 
 ## FAQ
 
-**Where does the bundled Skill come from?** The release build syncs the `agora` Skill from AgoraIO/skills and adapts the login source in `scripts/sync-deps.sh`. The Shengwang differences in `assets/agora-cn/` become per-product `cn.md` maps in the package.
+### How do I build a voice AI agent in DeepSeek Harness?
 
-**Do I need the Agora CLI installed?** No. It's optional; if it's on your `PATH`, the skill uses it for faster workflows.
+Select `/agora` and ask for the Conversational AI quickstart for your stack, such as Next.js or Python. Ask the skill to check which credentials you need for speech recognition, the language model, and speech synthesis before you run the example.
+
+### How do I add video calls to a web app?
+
+Select `/agora` and describe your framework and the call flow. For example, try this prompt.
+
+> Add a one-to-one video call to my web app with Agora RTC. Show me how to generate a token on the server, join a channel, and test with two browser windows.
+
+### Do I need the Agora CLI?
+
+The CLI is optional. The skill detects it on your `PATH`. Run `agora login --help` to check whether your version supports the `--source dsh` option used above.
+
+### Why does installation fail with `ERR_PNPM_ADDING_TO_ROOT`?
+
+pnpm can block an install at the workspace root. Run `dsh plugin --profile web add -w dsh-agora@latest` to target the DSH Web workspace root explicitly.
+
+### Where does the Agora skill come from?
+
+The community plugin bundles the official `agora` skill from [AgoraIO/skills](https://github.com/AgoraIO/skills). During packaging, `scripts/sync-deps.sh` adapts the login instructions to use `--source dsh`, adds region checks, and copies the Shengwang guides from `assets/agora-cn/` into each product's `cn.md`.
 
 ## License
 

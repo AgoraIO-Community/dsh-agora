@@ -34,7 +34,12 @@
     "shengwang",
     "声网",
     "convoai",
-    "video-calling"
+    "video-calling",
+    "deepseek",
+    "voice-agent",
+    "voice-assistant",
+    "real-time-communication",
+    "cloud-recording"
   ],
   "dsh": {
     "bundle": {

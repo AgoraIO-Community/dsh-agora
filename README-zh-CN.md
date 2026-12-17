@@ -57,15 +57,23 @@ dsh plugin --profile web add -w dsh-agora@latest
 
 ## 常见问题
 
-### 如何用 DeepSeek 搭建 AI 语音助手？
+### 如何用 DeepSeek Harness 和声网开发 AI 语音助手？
 
-选中 `/agora`，让它用 Next.js 或 Python 的对话式 AI 示例接入 DeepSeek。国内项目可以用声网托管的 `fengming` 做语音识别、DeepSeek 生成回复、MiniMax 合成语音。运行前准备好 DeepSeek 的 API Key 和 Base URL，以及 MiniMax 的语音合成密钥。
+选中 `/agora`，说明项目使用国内声网还是海外 Agora。如果前后端都用 Next.js，可以从 [Next.js 示例](https://github.com/AgoraIO-Conversational-AI/agent-quickstart-nextjs)开始。如果后端用 FastAPI，可以选择 [Python 示例](https://github.com/AgoraIO-Conversational-AI/agent-quickstart-python)。
 
-### 如何在网页里接入声网视频通话？
+> 帮我在本地跑通 Next.js 语音助手示例。先检查需要哪些凭据，再带我用麦克风提问，确认助手能听懂问题并用语音回答。
 
-选中 `/agora`，说明项目使用的前端框架和通话场景。
+### 如何用 DeepSeek 和声网实现实时语音对话？
 
-> 帮我在现有网页里用声网 RTC 实现一对一视频通话。带我在服务端生成 Token，让两个用户加入同一频道，再用两个浏览器窗口验证双方都能看到和听到对方。
+国内项目先在[声网控制台](https://console.shengwang.cn/product/ConversationAI?tab=Playground)开通对话式 AI。将 DeepSeek 的 API Key 和 Base URL 以及 MiniMax 的语音合成密钥配置在服务端，再让 `/agora` 修改示例中的接口地址和服务商配置。
+
+> 帮我把语音助手切换到声网国内接口。用声网托管的 `fengming` 识别语音，让 DeepSeek 生成回复，再用 MiniMax 把回复读出来。
+
+### 如何用 DeepSeek Harness 在网页里接入声网视频通话？
+
+选中 `/agora`，说明项目使用的前端框架和通话场景。一对一视频通话时，双方使用不同的用户 ID 加入同一个声网 RTC 频道。
+
+> 帮我在 Next.js 应用里用声网 RTC 实现一对一视频通话。在服务端为两个用户分别生成 Token，再带我用两台设备验证双方都能看到和听到对方。
 
 ### 必须安装 Agora CLI 吗？
 

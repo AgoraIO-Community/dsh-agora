@@ -57,15 +57,23 @@ After login, `agora project create <name>` and `agora init <name> --template <t>
 
 ## FAQ
 
-### How do I build a voice AI agent in DeepSeek Harness?
+### How do I build a real-time voice AI agent with DeepSeek Harness and Agora?
 
-Select `/agora` and ask for the Conversational AI quickstart for your stack, such as Next.js or Python. Ask the skill to check which credentials you need for speech recognition, the language model, and speech synthesis before you run the example.
+Select `/agora` and tell it which region your project uses. Choose the [Next.js quickstart](https://github.com/AgoraIO-Conversational-AI/agent-quickstart-nextjs) for a full-stack web app or the [Python quickstart](https://github.com/AgoraIO-Conversational-AI/agent-quickstart-python) for a FastAPI backend.
 
-### How do I add video calls to a web app?
+> Walk me through the Next.js voice agent example. Check which credentials I need, help me run it locally, and show me how to verify that the agent hears my question and replies out loud.
 
-Select `/agora` and describe your framework and the call flow. For example, try this prompt.
+### How do I integrate DeepSeek with Agora Conversational AI?
 
-> Add a one-to-one video call to my web app with Agora RTC. Show me how to generate a token on the server, join a channel, and test with two browser windows.
+For a mainland China project, enable Conversational AI in the [Shengwang Console](https://console.shengwang.cn/product/ConversationAI?tab=Playground). Set the DeepSeek API key, DeepSeek base URL, and MiniMax text-to-speech key on your server. Ask `/agora` to update the quickstart's endpoint and providers.
+
+> Connect my voice assistant to the Shengwang endpoint. Use `fengming` for speech recognition, DeepSeek to generate replies, and MiniMax to read them aloud.
+
+### How do I build a video calling app with DeepSeek Harness?
+
+Select `/agora` and describe your web framework and the call flow. For a one-to-one call, both users join the same Agora RTC channel with different user IDs.
+
+> Add one-to-one video calls to my Next.js app with Agora RTC. Generate a token for each user on the server, then show me how to test on two devices so both users can see and hear each other.
 
 ### Do I need the Agora CLI?
 

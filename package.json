@@ -1,7 +1,7 @@
 {
   "name": "dsh-agora",
   "version": "0.2.9",
-  "description": "The Agora skill for DeepSeek Harness with DSH login attribution, RTC, RTM, ConvoAI, CLI, Cloud Recording, and tokens.",
+  "description": "DeepSeek Harness plugin for Agora and Shengwang (声网). Build voice AI agents, video calls and chat with the Agora skill.",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -12,6 +12,7 @@
   "files": [
     "index.js",
     "cordis.patch.yml",
+    "README-zh-CN.md",
     "assets/agora"
   ],
   "license": "MIT",
@@ -28,7 +29,17 @@
     "conversational-ai",
     "rtc",
     "rtm",
-    "voice-ai"
+    "voice-ai",
+    "dsh-plugin",
+    "shengwang",
+    "声网",
+    "convoai",
+    "video-calling",
+    "deepseek",
+    "voice-agent",
+    "voice-assistant",
+    "real-time-communication",
+    "cloud-recording"
   ],
   "dsh": {
     "bundle": {
